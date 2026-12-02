@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect | Student Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">C</div><span>campus<span class="brand-light">connect</span></span></div>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav>
+      <button class="nav-link active" data-view="overview"><span>◫</span> Overview</button>
+      <button class="nav-link" data-view="attendance"><span>▦</span> Attendance</button>
+      <button class="nav-link" data-view="assignments"><span>☷</span> Assignments</button>
+      <button class="nav-link" data-view="expenses"><span>◉</span> Expenses</button>
+      <button class="nav-link" data-view="events"><span>✳</span> Campus events</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon">✦</div><b>Make this semester count.</b><p>One space for everything campus.</p></div>
+      <div class="profile"><div class="avatar">RC</div><div><b>Ram Chand</b><small>Student account</small></div><span class="dots">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">TUESDAY, DECEMBER 01, 2026</div><h1 id="page-title">Your campus, in one place.</h1></div>
+      <div class="top-actions"><span class="status"><i></i> Semester active</span><div class="top-avatar">RC</div></div>
+    </header>
+
+    <section class="view active" id="overview-view">
+      <div class="welcome">
+        <div><span class="welcome-kicker">YOUR STUDENT OVERVIEW</span><h2>Good evening, Ram <span>✦</span></h2><p>Here's what's happening with your campus life today.</p></div>
+        <div class="welcome-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="art-star">✳</div><div class="art-caption">LEARN · GROW · CONNECT</div></div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Attendance</span><span class="stat-icon purple">▦</span></div><div class="stat-value" id="stat-attendance">—<small>%</small></div><div class="stat-foot"><span class="positive">● Overall average</span><span>Across subjects</span></div><div class="mini-progress"><i id="attendance-progress"></i></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Pending tasks</span><span class="stat-icon orange">☷</span></div><div class="stat-value" id="stat-pending">—</div><div class="stat-foot"><span>Assignments to finish</span><span class="tiny-pill">Stay on track</span></div><div class="stat-note">Small steps, big results.</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Total expenses</span><span class="stat-icon green">₹</span></div><div class="stat-value" id="stat-expenses">—</div><div class="stat-foot"><span>This demo account</span><span>INR</span></div><div class="stat-note">Keep an eye on your budget.</div></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel attendance-panel"><div class="panel-heading"><div><span class="section-kicker">ACADEMIC SNAPSHOT</span><h3>Attendance by subject</h3></div><button class="text-button" data-go="attendance">View details ↗</button></div><div id="attendance-chart" class="bar-chart"></div></article>
+        <article class="panel events-panel"><div class="panel-heading"><div><span class="section-kicker">SAVE THE DATE</span><h3>Upcoming events</h3></div><button class="text-button" data-go="events">See all ↗</button></div><div id="event-preview" class="event-list"></div></article>
+      </div>
+      <div class="bottom-banner"><div class="banner-icon">✦</div><div><b>You're building your future, one day at a time.</b><p>Stay organized, stay curious, and make the most of campus.</p></div><span class="banner-decoration">CAMPUSCONNECT / 01</span></div>
+    </section>
+
+    <section class="view" id="attendance-view">
+      <div class="view-intro"><span class="section-kicker">ACADEMICS</span><h2>Attendance tracker</h2><p>Keep your attendance in check across every subject.</p></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Subject records</h3><p class="muted">Update your attended and conducted classes.</p></div></div><div id="attendance-list" class="data-list"></div>
+        <form id="attendance-form" class="inline-form"><input name="subject" placeholder="Subject name" required><input name="attended" type="number" min="0" placeholder="Attended" required><input name="conducted" type="number" min="0" placeholder="Conducted" required><button class="primary-btn">Save subject</button></form>
+      </div>
+    </section>
+
+    <section class="view" id="assignments-view">
+      <div class="view-intro"><span class="section-kicker">STAY PRODUCTIVE</span><h2>Assignment manager</h2><p>Know what's due and celebrate what you've completed.</p></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Your assignments</h3><p class="muted">Tap an item to toggle its completion status.</p></div></div><div id="assignment-list" class="data-list"></div>
+        <form id="assignment-form" class="inline-form"><input name="title" placeholder="Assignment title" required><input name="subject" placeholder="Subject" required><input name="due_date" type="date" required><button class="primary-btn">Add assignment</button></form>
+      </div>
+    </section>
+
+    <section class="view" id="expenses-view">
+      <div class="view-intro"><span class="section-kicker">MONEY MATTERS</span><h2>Expense tracker</h2><p>A clearer picture of where your money goes.</p></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Recent expenses</h3><p class="muted">Add an expense to update your dashboard total.</p></div></div><div id="expense-list" class="data-list"></div>
+        <form id="expense-form" class="inline-form"><input name="title" placeholder="Expense name" required><select name="category"><option>Food</option><option>Travel</option><option>Study</option><option>Other</option></select><input name="amount" type="number" min="1" step="0.01" placeholder="Amount ₹" required><button class="primary-btn">Add expense</button></form>
+      </div>
+    </section>
+
+    <section class="view" id="events-view">
+      <div class="view-intro"><span class="section-kicker">CAMPUS LIFE</span><h2>What's happening</h2><p>Make time for learning beyond the classroom.</p></div>
+      <div class="event-cards" id="all-events"></div>
+    </section>
+    <footer>© 2026 CampusConnect <span>MADE FOR STUDENT LIFE</span></footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
